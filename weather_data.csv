@@ -1,0 +1,6 @@
+date,location,temp_max_c,temp_min_c,humidity_pct,precipitation_mm,condition
+2026-04-26,Taipei,28.5,21.2,75,0.0,Partly Cloudy
+2026-04-27,Taipei,29.0,22.0,70,0.0,Sunny
+2026-04-28,Taipei,24.5,19.8,85,12.5,Showers
+2026-04-29,Taipei,22.0,18.5,90,45.0,Thunderstorms
+2026-04-30,Taipei,25.2,20.1,80,2.0,Overcast
