@@ -6,6 +6,13 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
+#include <io.h>
+#include <stdio.h>
+#else
+#include <unistd.h>
+#endif
+
 static std::string trim(const std::string& s) {
     size_t start = 0;
     while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start]))) {
@@ -24,6 +31,14 @@ static std::string toUpper(const std::string& s) {
         return std::toupper(c);
     });
     return result;
+}
+
+static bool isInteractiveTerminal() {
+#ifdef _WIN32
+    return _isatty(_fileno(stdin)) && _isatty(_fileno(stdout));
+#else
+    return isatty(fileno(stdin)) && isatty(fileno(stdout));
+#endif
 }
 
 static std::vector<std::string> splitCsvLine(const std::string& line) {
@@ -221,9 +236,13 @@ int main() {
     std::cout << "Supported syntax: SELECT columns FROM file.csv [WHERE field = 'value' OR ...]" << std::endl;
     std::cout << "Type 'exit' to quit." << std::endl;
 
+    bool interactive = isInteractiveTerminal();
     std::string line;
     while (true) {
-        std::cout << "sql> ";
+        if (interactive) {
+            std::cout << "sql> ";
+            std::cout.flush();
+        }
         if (!std::getline(std::cin, line)) {
             break;
         }
